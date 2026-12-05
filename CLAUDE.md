@@ -64,7 +64,7 @@ Baseline for Raven's L2.5 security review. Update this section whenever the post
 
 Unit tests run on **Vitest + jsdom** via Angular 22's `@angular/build:unit-test` builder. This is a deliberate divergence from league-app / version-seven / portfolioSite, which still use Karma + Jasmine — those projects are on older Angular majors. The alignment principle is "use whatever the Angular CLI ships by default for your version" rather than "copy the exact framework from the older projects."
 
-- **Framework:** Vitest 4, jsdom environment, Angular TestBed
+- **Framework:** Vitest 5 (lockfile-resolved), jsdom environment, Angular TestBed. `docs/jsdom-31-migration.md` is historical compatibility evidence, not the current runner contract
 - **Spec files:** colocated with sources, `*.spec.ts`
 - **Run:** `npm test` (one shot) or `npm run test:coverage` (with coverage report)
 - **Coverage provider:** `@vitest/coverage-v8`, reporters `text-summary` and `lcov`
