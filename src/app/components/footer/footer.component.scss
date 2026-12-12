@@ -54,7 +54,7 @@
     font-family: var(--font-body);
     font-style: italic;
     font-size: 0.9375rem;
-    color: var(--color-iron);
+    color: var(--color-ink-muted-text);
   }
 
   &__nav-list {
@@ -121,7 +121,7 @@
   &__copy {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: rgba(250, 247, 240, 0.28);
+    color: var(--color-ink-muted-text);
     letter-spacing: 0.02em;
   }
 

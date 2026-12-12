@@ -14,7 +14,7 @@
     font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-brass);
+    color: var(--color-brass-text);
     margin-bottom: var(--space-3);
   }
 
@@ -39,7 +39,7 @@
   }
 
   &__link {
-    color: var(--color-brass);
+    color: var(--color-brass-text);
     text-decoration: underline;
     text-underline-offset: 3px;
     transition: color var(--transition-fast);

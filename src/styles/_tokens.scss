@@ -6,6 +6,10 @@
   --color-ink: #1C1812;
   --color-brass: #B8860B;
   --color-brass-light: #D4A017;
+  // Text-safe brass for copy on parchment/vellum/linen (>= 4.5:1). Decorative brass stays --color-brass.
+  --color-brass-text: #80600A;
+  // Muted copy on ink (>= 4.5:1); the old iron and 28% linen values measured 2.34 and 2.42.
+  --color-ink-muted-text: rgba(250, 247, 240, 0.5);
   --color-iron: #5C5347;
   --color-linen: #FAF7F0;
   --color-verdigris: #2E6B5A;
