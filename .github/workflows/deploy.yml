@@ -32,6 +32,9 @@ jobs:
 
       - run: npx ng build --base-href /
 
+      # /about has no file on static Pages; write about.html so a cold request answers 200, not 404.
+      - run: node scripts/route-shells.mjs
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/unwritten-co/browser
