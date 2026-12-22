@@ -1,0 +1,31 @@
+name: CI
+
+# The unit suite gate (unwritten-ops projects/unwritten-co/specs/test-infrastructure-spec.md).
+# Pull requests run it here. deploy.yml calls it on every push to master and its
+# build needs it, so a red suite never deploys.
+on:
+  pull_request:
+    branches: [master]
+  workflow_call:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      # Node 24 ships npm 11, which writes this lockfile; npm 10 rejects it at npm ci.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests with coverage
+        run: npm run test:coverage -- --watch=false
+
+      - name: Script guards
+        run: npm run test:scripts
