@@ -21,11 +21,11 @@ test('home → About → back renders both routes without console errors', async
     .getByRole('navigation', { name: 'Main navigation' })
     .getByRole('link', { name: 'About', exact: true })
     .click();
-  await expect(page).toHaveURL(/\/about$/);
+  await expect(page).toHaveURL((url) => url.pathname === '/about');
   await expect(page.locator('main.about h1')).toHaveText('Unwritten Co.');
 
   await page.goBack();
-  await expect(page).toHaveURL(/:\d+\/$/);
+  await expect(page).toHaveURL((url) => url.pathname === '/');
   await expect(hero).toBeVisible();
 
   expect(errors, 'console or page errors on the journey').toEqual([]);
