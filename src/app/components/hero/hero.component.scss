@@ -103,12 +103,6 @@
     line-height: 1.65;
     margin-bottom: var(--space-6);
   }
-
-  &__cta {
-    @include btn-brass;
-    font-size: 0.9375rem;
-    padding: 14px 32px;
-  }
 }
 
 @keyframes ken-burns {

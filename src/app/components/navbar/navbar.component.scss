@@ -36,14 +36,6 @@
       &:hover {
         color: var(--color-ink);
       }
-
-      &--cta {
-        color: var(--color-brass-text);
-
-        &:hover {
-          color: var(--color-ink);
-        }
-      }
     }
 
     .navbar__burger-bar {
@@ -141,16 +133,6 @@
         color: var(--color-ink);
       }
     }
-
-    &--cta {
-      color: var(--color-brass);
-      font-weight: 600;
-      margin-inline-start: var(--space-3);
-
-      &:hover {
-        color: var(--color-brass-light);
-      }
-    }
   }
 
   // ---- Hamburger ----
@@ -212,13 +194,6 @@
 
     &--active {
       color: var(--color-ink);
-    }
-
-    &--cta {
-      color: var(--color-brass-text);
-      font-weight: 600;
-      border-bottom: none;
-      margin-top: var(--space-2);
     }
   }
 }

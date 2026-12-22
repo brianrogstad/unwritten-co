@@ -21,21 +21,6 @@ export class FeaturesComponent implements OnInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
   private observer: IntersectionObserver | null = null;
 
-  readonly nightlyJobs = [
-    { name: 'code-review', active: true },
-    { name: 'security-review', active: true },
-    { name: 'backlog-route', active: true },
-    { name: 'ana-journal', active: true },
-    { name: 'ana-images', active: true },
-    { name: 'memory-maintenance', active: true },
-    { name: 'dependabot-triage', active: true },
-    { name: 'project-continuity', active: true },
-    { name: 'task-mining', active: false },
-    { name: 'doc-hygiene', active: true },
-    { name: 'daily-briefing', active: true },
-    { name: 'world-state', active: true },
-  ];
-
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
