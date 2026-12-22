@@ -11,6 +11,7 @@ Company website for Unwritten Co. at theunwrittencompany.com. Live on GitHub Pag
 | Watch build | `npm run watch` |
 | Unit tests | `npm test` |
 | Tests + coverage | `npm run test:coverage` |
+| E2E smoke | `npm run e2e` (first run: `npx playwright install chromium`) |
 
 ## Tech Stack
 
@@ -72,6 +73,7 @@ Unit tests run on **Vitest + jsdom** via Angular 22's `@angular/build:unit-test`
 - **Baseline (2026-04-09):** 83% statements, 85% lines, 95% branches, 43% functions — above the 80% stmts/lines target. Functions % is low because component lifecycle methods are untested placeholders; expect this to climb as real features land.
 - **What to test:** component creation, rendering without throwing, public methods, service logic, pure functions. Skip DOM fine-grained assertions for placeholder components until the design stabilizes.
 - **Pattern:** follow `app.spec.ts` (standalone component + TestBed) and `hero.component.spec.ts` (smoke test for a component with injected dependencies).
+- **E2E smoke:** `npm run e2e` runs `e2e/smoke.spec.ts` in one Chromium: home, About through the navbar, then Back, failing on any console or page error. Playwright serves `ng serve --configuration production` on port 7110 (`E2E_PORT` overrides), never the 7100 dev server. The GA loader is answered locally, so a run never counts as a visit. It is not part of `npm test` or the pre-commit hook; any cross-browser matrix belongs to the qa spec.
 
 ### Pre-commit hook
 
