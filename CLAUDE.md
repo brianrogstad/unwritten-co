@@ -69,8 +69,8 @@ Unit tests run on **Vitest + jsdom** via Angular 22's `@angular/build:unit-test`
 - **Spec files:** colocated with sources, `*.spec.ts`
 - **Run:** `npm test` (one shot) or `npm run test:coverage` (with coverage report)
 - **Coverage provider:** `@vitest/coverage-v8`, reporters `text-summary` and `lcov`
-- **Coverage excludes:** `main.ts`, `app.config.ts`, `app.routes.ts`, `*.d.ts` (bootstrap/config, no logic)
-- **Baseline (2026-04-09):** 83% statements, 85% lines, 95% branches, 43% functions — above the 80% stmts/lines target. Functions % is low because component lifecycle methods are untested placeholders; expect this to climb as real features land.
+- **Coverage scope:** all of `src/` except bootstrap/config (`main.ts`, `app.config.ts`, `*.d.ts`) and the T3 presentational components (`features`, `philosophy`, `footer`), which get a spec when next touched. The route table is in. `coverageThresholds` in `angular.json` fails `npm run test:coverage`, and so CI and the deploy, when statements, branches, functions or lines fall under 85%
+- **Coverage (2026-12-21):** 98.41% statements, 94.28% branches, 96.42% functions, 98.61% lines over that scope. The whole-suite 2026-04-09 baseline (43% functions) is history.
 - **What to test:** component creation, rendering without throwing, public methods, service logic, pure functions. Skip DOM fine-grained assertions for placeholder components until the design stabilizes.
 - **Pattern:** follow `app.spec.ts` (standalone component + TestBed) and `hero.component.spec.ts` (smoke test for a component with injected dependencies).
 - **CI:** `.github/workflows/ci.yml` runs `npm ci`, `npm run test:coverage -- --watch=false` and `npm run test:scripts` on Node 24 for every pull request to master. `deploy.yml` calls it on every push to master and its build needs it, so a red suite never deploys. Node 24 because its npm 11 matches the lockfile; npm 10 rejects the lockfile at `npm ci`.

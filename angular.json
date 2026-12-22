@@ -82,8 +82,16 @@
               "src/main.ts",
               "src/**/*.d.ts",
               "src/app/app.config.ts",
-              "src/app/app.routes.ts"
-            ]
+              "src/app/components/features/**",
+              "src/app/components/philosophy/**",
+              "src/app/components/footer/**"
+            ],
+            "coverageThresholds": {
+              "statements": 85,
+              "branches": 85,
+              "functions": 85,
+              "lines": 85
+            }
           }
         }
       }
