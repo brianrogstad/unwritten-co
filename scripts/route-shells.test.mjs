@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { clientRoutes, writeRouteShells } from './route-shells.mjs';
@@ -11,12 +11,30 @@ test('the real route table yields /about and skips the root and wildcard', () =>
   assert.deepEqual(clientRoutes(routes), ['about']);
 });
 
-test('every client route gets its own 200-servable HTML file copied from index.html', () => {
+const index = readFileSync(new URL('../src/index.html', import.meta.url), 'utf8');
+
+function built() {
   const dist = mkdtempSync(join(tmpdir(), 'shells-'));
-  writeFileSync(join(dist, 'index.html'), '<!doctype html><app-root></app-root>');
-  assert.deepEqual(writeRouteShells(dist, routes), ['about.html']);
-  assert.equal(readFileSync(join(dist, 'about.html'), 'utf8'), '<!doctype html><app-root></app-root>');
-  assert.ok(!existsSync(join(dist, '404.html')));
+  writeFileSync(join(dist, 'index.html'), index);
+  assert.deepEqual(writeRouteShells(dist, routes), ['about.html', '404.html']);
+  return (name) => readFileSync(join(dist, name), 'utf8');
+}
+
+test('/about is served under its own title, description and address', () => {
+  const about = built()('about.html');
+  assert.match(about, /<title>About \| Unwritten Co\.<\/title>/);
+  assert.match(about, /<link rel="canonical" href="https:\/\/theunwrittencompany\.com\/about">/);
+  assert.match(about, /<meta property="og:url" content="https:\/\/theunwrittencompany\.com\/about">/);
+  for (const tag of ['property="og:title"', 'name="twitter:title"']) {
+    assert.match(about, new RegExp(`<meta ${tag} content="About \\| Unwritten Co\\.">`));
+  }
+  for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+    assert.match(about, new RegExp(`<meta ${tag} content="An independent product studio\\.`));
+  }
+});
+
+test('an address that is no page is answered with the site itself', () => {
+  assert.equal(built()('404.html'), index);
 });
 
 test('deploy workflow writes the shells after the build and before the upload', () => {

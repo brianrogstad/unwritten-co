@@ -10,11 +10,11 @@ test('homepage has a self-referential HTTPS apex canonical', () => {
   assert.match(html, new RegExp(`<link rel="canonical" href="${ORIGIN}/">`));
 });
 
-test('homepage has Open Graph and summary_large_image Twitter metadata', () => {
+test('homepage has Open Graph and Twitter metadata, asking for no picture it lacks', () => {
   for (const prop of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url']) {
     assert.match(html, new RegExp(`<meta property="${prop}" content="[^"]+">`), prop);
   }
-  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.match(html, /<meta name="twitter:card" content="summary">/);
   assert.match(html, new RegExp(`<meta property="og:url" content="${ORIGIN}/">`));
 });
 
