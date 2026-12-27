@@ -71,6 +71,14 @@ describe('app routes', () => {
     expect(el.querySelector('section[aria-label="Hero"]')).toBeNull();
   });
 
+  it('/privacy renders the privacy notice, and the footer links to it', async () => {
+    await harness.navigateByUrl('/privacy');
+    expect(router.url).toBe('/privacy');
+    const el = page();
+    expect(el.querySelector('h1')?.textContent?.trim()).toBe('Privacy');
+    expect(el.querySelector('footer a[href="/privacy"]')?.textContent?.trim()).toBe('Privacy');
+  });
+
   it('an unknown path redirects to / and renders home', async () => {
     await harness.navigateByUrl('/no-such-page/deeper');
     expect(router.url).toBe('/');

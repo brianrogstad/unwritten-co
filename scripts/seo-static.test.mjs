@@ -38,11 +38,11 @@ test('robots.txt allows crawling and references the sitemap', () => {
   assert.match(robots, new RegExp(`^Sitemap: ${ORIGIN}/sitemap\\.xml$`, 'm'));
 });
 
-test('sitemap.xml lists the home and About routes with lastmod', () => {
+test('sitemap.xml lists the home, About and Privacy routes with lastmod', () => {
   const xml = read('../public/sitemap.xml');
   const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urls.length, 2);
+  assert.equal(urls.length, 3);
   const locs = urls.map((u) => u.match(/<loc>([^<]+)<\/loc>/)[1]);
-  assert.deepEqual(locs, [`${ORIGIN}/`, `${ORIGIN}/about`]);
+  assert.deepEqual(locs, [`${ORIGIN}/`, `${ORIGIN}/about`, `${ORIGIN}/privacy`]);
   for (const u of urls) assert.match(u, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
 });

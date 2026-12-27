@@ -7,8 +7,8 @@ import { clientRoutes, writeRouteShells } from './route-shells.mjs';
 
 const routes = readFileSync(new URL('../src/app/app.routes.ts', import.meta.url), 'utf8');
 
-test('the real route table yields /about and skips the root and wildcard', () => {
-  assert.deepEqual(clientRoutes(routes), ['about']);
+test('the real route table yields /about and /privacy and skips the root and wildcard', () => {
+  assert.deepEqual(clientRoutes(routes), ['about', 'privacy']);
 });
 
 const index = readFileSync(new URL('../src/index.html', import.meta.url), 'utf8');
@@ -16,7 +16,7 @@ const index = readFileSync(new URL('../src/index.html', import.meta.url), 'utf8'
 function built() {
   const dist = mkdtempSync(join(tmpdir(), 'shells-'));
   writeFileSync(join(dist, 'index.html'), index);
-  assert.deepEqual(writeRouteShells(dist, routes), ['about.html', '404.html']);
+  assert.deepEqual(writeRouteShells(dist, routes), ['about.html', 'privacy.html', '404.html']);
   return (name) => readFileSync(join(dist, name), 'utf8');
 }
 
@@ -31,6 +31,12 @@ test('/about is served under its own title, description and address', () => {
   for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
     assert.match(about, new RegExp(`<meta ${tag} content="An independent product studio\\.`));
   }
+});
+
+test('/privacy is served under its own title and address', () => {
+  const privacy = built()('privacy.html');
+  assert.match(privacy, /<title>Privacy \| Unwritten Co\.<\/title>/);
+  assert.match(privacy, /<link rel="canonical" href="https:\/\/theunwrittencompany\.com\/privacy">/);
 });
 
 test('an address that is no page is answered with the site itself', () => {

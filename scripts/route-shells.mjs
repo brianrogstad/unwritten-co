@@ -22,6 +22,11 @@ export const HEADS = {
     description:
       'An independent product studio. We design, build, and run our own digital products, and we keep them running long after they ship.',
   },
+  privacy: {
+    title: 'Privacy | Unwritten Co.',
+    description:
+      'What this site collects with Google Analytics, which other companies your browser contacts, and how to opt out.',
+  },
 };
 
 export function pageShell(html, route, head) {
