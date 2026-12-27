@@ -1,0 +1,111 @@
+import { Location } from '@angular/common';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { App } from './app';
+import { routes } from './app.routes';
+import { provideRouteAddress } from './route-address';
+
+class NoopIntersectionObserver {
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {}
+  takeRecords(): [] {
+    return [];
+  }
+}
+
+const HOME = 'https://theunwrittencompany.com/';
+const ABOUT = 'https://theunwrittencompany.com/about';
+
+describe('route address', () => {
+  let router: Router;
+  let host: HTMLElement;
+  let seeded: Element[];
+
+  const settle = () => new Promise((r) => setTimeout(r, 150));
+  const canonicals = () =>
+    Array.from(document.head.querySelectorAll('link[rel="canonical"]'), (el) =>
+      el.getAttribute('href'),
+    );
+  const ogUrls = () =>
+    Array.from(document.head.querySelectorAll('meta[property="og:url"]'), (el) =>
+      el.getAttribute('content'),
+    );
+
+  function expectAddress(address: string): void {
+    expect(canonicals()).toEqual([address]);
+    expect(ogUrls()).toEqual([address]);
+  }
+
+  beforeAll(() => {
+    if (!('IntersectionObserver' in globalThis)) {
+      (globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver =
+        NoopIntersectionObserver;
+    }
+  });
+
+  beforeEach(() => {
+    // What index.html ships.
+    const template = document.createElement('template');
+    template.innerHTML = `<link rel="canonical" href="${HOME}"><meta property="og:url" content="${HOME}">`;
+    seeded = Array.from(template.content.children);
+    document.head.append(...seeded);
+
+    TestBed.configureTestingModule({
+      providers: [provideRouter(routes), provideRouteAddress()],
+    });
+    host = TestBed.createComponent(App).nativeElement as HTMLElement;
+    document.body.appendChild(host);
+    router = TestBed.inject(Router);
+  });
+
+  afterEach(() => {
+    host.remove();
+    seeded.forEach((el) => el.remove());
+    TestBed.inject(Location).go('/');
+  });
+
+  it('names /about on direct entry', async () => {
+    await router.navigateByUrl('/about');
+    await settle();
+    expectAddress(ABOUT);
+  });
+
+  it('follows a navigation, Back and Forward with one of each tag', async () => {
+    router.initialNavigation();
+    await settle();
+    expectAddress(HOME);
+
+    await router.navigateByUrl('/about');
+    await settle();
+    expectAddress(ABOUT);
+
+    TestBed.inject(Location).back();
+    await settle();
+    expectAddress(HOME);
+
+    TestBed.inject(Location).forward();
+    await settle();
+    expectAddress(ABOUT);
+  });
+
+  it('leaves the query and fragment out, and names home for an unknown address', async () => {
+    await router.navigateByUrl('/about?ref=x#top');
+    await settle();
+    expectAddress(ABOUT);
+
+    await router.navigateByUrl('/no-such-page');
+    await settle();
+    expectAddress(HOME);
+  });
+
+  it('writes the tags when the head has none', async () => {
+    seeded.forEach((el) => el.remove());
+    await router.navigateByUrl('/about');
+    await settle();
+    expectAddress(ABOUT);
+    seeded = Array.from(
+      document.head.querySelectorAll('link[rel="canonical"], meta[property="og:url"]'),
+    );
+  });
+});
