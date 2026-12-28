@@ -30,8 +30,4 @@ export class HeroComponent implements OnInit {
       });
     });
   }
-
-  scrollToWork(): void {
-    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
-  }
 }
