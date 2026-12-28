@@ -38,9 +38,9 @@
     background: linear-gradient(
       to top,
       var(--color-ink) 0%,
-      rgba(28, 24, 18, 0.88) 30%,
-      rgba(28, 24, 18, 0.52) 60%,
-      rgba(28, 24, 18, 0.2) 100%
+      rgba(var(--rgb-ink), 0.88) 30%,
+      rgba(var(--rgb-ink), 0.52) 60%,
+      rgba(var(--rgb-ink), 0.2) 100%
     );
   }
 
@@ -51,7 +51,7 @@
     max-width: 1400px;
     margin-inline: auto;
     padding-inline: var(--space-5);
-    padding-bottom: clamp(var(--space-8), 10vw, 120px);
+    padding-bottom: clamp(var(--space-8), 10vw, var(--space-hero-base));
 
     @include tablet {
       padding-inline: var(--space-6);
@@ -68,7 +68,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(250, 247, 240, 0.6);
+    color: rgba(var(--rgb-linen), 0.6);
     margin-bottom: var(--space-2);
   }
 
@@ -98,7 +98,7 @@
   &__subline {
     font-family: var(--font-body);
     font-size: clamp(1rem, 1.6vw, 1.1875rem);
-    color: rgba(250, 247, 240, 0.65);
+    color: rgba(var(--rgb-linen), 0.65);
     max-width: 480px;
     line-height: 1.65;
     margin-bottom: var(--space-6);

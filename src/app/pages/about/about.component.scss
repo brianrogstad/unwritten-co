@@ -2,7 +2,7 @@
 
 .about {
   background-color: var(--color-parchment);
-  padding-top: 96px;
+  padding-top: var(--space-9);
   padding-bottom: var(--space-9);
 
   &__header {
@@ -54,7 +54,7 @@
     font-size: 1.0625rem;
     color: var(--color-iron);
     padding-top: var(--space-6);
-    border-top: 1px solid rgba(59, 42, 26, 0.14);
+    border-top: 1px solid rgba(var(--rgb-walnut), 0.14);
   }
 
   &__section {

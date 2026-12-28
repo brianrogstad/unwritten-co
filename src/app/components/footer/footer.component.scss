@@ -18,14 +18,14 @@
   background-color: var(--color-ink);
   border-radius: 0;
   padding-block: var(--space-8) var(--space-6);
-  border-top: 1px solid rgba(184, 134, 11, 0.20);
+  border-top: 1px solid rgba(var(--rgb-brass), 0.20);
 
   &__inner {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
     padding-bottom: var(--space-7);
-    border-bottom: 1px solid rgba(250, 247, 240, 0.07);
+    border-bottom: 1px solid rgba(var(--rgb-linen), 0.07);
     margin-bottom: var(--space-6);
 
     @include tablet {
@@ -74,9 +74,9 @@
     font-size: 0.875rem;
     font-weight: 400;
     letter-spacing: 0.04em;
-    color: rgba(250, 247, 240, 0.5);
+    color: rgba(var(--rgb-linen), 0.5);
     text-decoration: none;
-    padding: 4px 0;
+    padding: var(--space-1) 0;
     transition: color var(--transition-fast);
     position: relative;
 
@@ -128,7 +128,7 @@
   &__status {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--color-verdigris);
@@ -152,7 +152,7 @@
         position: absolute;
         inset: -2px;
         border-radius: 50%;
-        border: 1px solid rgba(46, 107, 90, 0.5);
+        border: 1px solid rgba(var(--rgb-verdigris), 0.5);
         animation: pulse-green-outer 2s 400ms ease-in-out infinite;
       }
     }
@@ -161,11 +161,11 @@
 
 @keyframes pulse-green-inner {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(46, 107, 90, 0.8);
+    box-shadow: 0 0 0 0 rgba(var(--rgb-verdigris), 0.8);
     opacity: 1;
   }
   60% {
-    box-shadow: 0 0 0 4px rgba(46, 107, 90, 0);
+    box-shadow: 0 0 0 4px rgba(var(--rgb-verdigris), 0);
     opacity: 0.8;
   }
 }

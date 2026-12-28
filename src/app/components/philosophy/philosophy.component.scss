@@ -2,7 +2,7 @@
 
 .philosophy {
   background-color: var(--color-ink);
-  padding-block: clamp(var(--space-9), 14vw, 180px);
+  padding-block: clamp(var(--space-9), 14vw, var(--space-section-philosophy));
   position: relative;
   overflow: hidden;
 
@@ -16,7 +16,7 @@
     aspect-ratio: 1;
     background: radial-gradient(
       ellipse at center,
-      rgba(184, 134, 11, 0.06) 0%,
+      rgba(var(--rgb-brass), 0.06) 0%,
       transparent 70%
     );
     pointer-events: none;
@@ -89,7 +89,7 @@
   &__body {
     font-family: var(--font-body);
     font-size: clamp(1rem, 1.6vw, 1.125rem);
-    color: rgba(250, 247, 240, 0.52);
+    color: rgba(var(--rgb-linen), 0.52);
     max-width: 560px;
     line-height: 1.75;
   }

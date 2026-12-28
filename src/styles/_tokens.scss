@@ -14,6 +14,13 @@
   --color-linen: #FAF7F0;
   --color-verdigris: #2E6B5A;
 
+  // The same colors as channels, for the translucent ones: rgba(var(--rgb-ink), 0.5).
+  --rgb-ink: 28, 24, 18;
+  --rgb-walnut: 59, 42, 26;
+  --rgb-brass: 184, 134, 11;
+  --rgb-linen: 250, 247, 240;
+  --rgb-verdigris: 46, 107, 90;
+
   // Typography
   --font-heading: 'Schibsted Grotesk', sans-serif;
   --font-drama: 'Playfair Display', serif;
@@ -38,6 +45,10 @@
   --space-8: 64px;
   --space-9: 96px;
   --space-10: 128px;
+  // The widest a fluid section pad grows to.
+  --space-hero-base: 120px;
+  --space-section-features: 160px;
+  --space-section-philosophy: 180px;
 
   // Shadows
   --shadow-card: 0 2px 8px rgba(28, 24, 18, 0.08), 0 1px 3px rgba(28, 24, 18, 0.06);

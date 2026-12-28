@@ -2,7 +2,7 @@
 
 .features {
   background-color: var(--color-parchment);
-  padding-block: clamp(var(--space-9), 12vw, 160px);
+  padding-block: clamp(var(--space-9), 12vw, var(--space-section-features));
 
   &__header {
     margin-bottom: var(--space-8);
@@ -44,7 +44,7 @@
     display: flex;
     flex-direction: column;
     padding-top: var(--space-5);
-    border-top: 1px solid rgba(59, 42, 26, 0.14);
+    border-top: 1px solid rgba(var(--rgb-walnut), 0.14);
 
     &::before {
       content: '';
@@ -89,7 +89,7 @@
     list-style: none;
     margin: auto 0 0;
     padding: 0;
-    border-top: 1px solid rgba(59, 42, 26, 0.1);
+    border-top: 1px solid rgba(var(--rgb-walnut), 0.1);
 
     li {
       font-family: var(--font-mono);
@@ -98,7 +98,7 @@
       text-transform: uppercase;
       color: var(--color-iron);
       padding: var(--space-3) 0;
-      border-bottom: 1px solid rgba(59, 42, 26, 0.1);
+      border-bottom: 1px solid rgba(var(--rgb-walnut), 0.1);
     }
   }
 }
