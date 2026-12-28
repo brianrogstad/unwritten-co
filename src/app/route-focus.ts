@@ -8,7 +8,7 @@ import {
 import { NavigationEnd, Router } from '@angular/router';
 
 function pathOf(url: string): string {
-  return url.split('#')[0].split('?')[0];
+  return url.replace(/[?#].*$/, '');
 }
 
 /** Moves focus to the destination page's H1 (else main) once a completed route change has rendered. */
