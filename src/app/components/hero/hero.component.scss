@@ -11,6 +11,8 @@
     position: absolute;
     inset: 0;
     z-index: 0;
+    // Shows only when the photo host does not answer, so the words keep their ground.
+    background-color: var(--color-ink);
 
     @include motion-safe {
       // Parallax: image scrolls at ~60% of page scroll speed
