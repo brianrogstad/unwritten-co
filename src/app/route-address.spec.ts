@@ -6,9 +6,15 @@ import { routes } from './app.routes';
 import { provideRouteAddress } from './route-address';
 
 class NoopIntersectionObserver {
-  observe(): void {}
-  unobserve(): void {}
-  disconnect(): void {}
+  observe(): void {
+    /* jsdom stub */
+  }
+  unobserve(): void {
+    /* jsdom stub */
+  }
+  disconnect(): void {
+    /* jsdom stub */
+  }
   takeRecords(): [] {
     return [];
   }

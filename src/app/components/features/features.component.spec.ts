@@ -5,8 +5,12 @@ import { FeaturesComponent } from './features.component';
 // jsdom has no IntersectionObserver. The reveal glue itself stays unspecced by design (unwritten-ops
 // projects/unwritten-co/specs/unit-tests-spec.md, Scope).
 class NoopIntersectionObserver {
-  observe(): void {}
-  disconnect(): void {}
+  observe(): void {
+    /* jsdom stub */
+  }
+  disconnect(): void {
+    /* jsdom stub */
+  }
 }
 
 describe('FeaturesComponent', () => {

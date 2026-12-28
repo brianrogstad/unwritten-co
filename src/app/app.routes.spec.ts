@@ -5,9 +5,15 @@ import { routes } from './app.routes';
 
 // jsdom has no IntersectionObserver; the features and philosophy sections use it for reveals.
 class NoopIntersectionObserver {
-  observe(): void {}
-  unobserve(): void {}
-  disconnect(): void {}
+  observe(): void {
+    /* jsdom stub */
+  }
+  unobserve(): void {
+    /* jsdom stub */
+  }
+  disconnect(): void {
+    /* jsdom stub */
+  }
   takeRecords(): [] {
     return [];
   }
