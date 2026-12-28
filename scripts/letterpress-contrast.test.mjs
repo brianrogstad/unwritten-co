@@ -54,3 +54,8 @@ test('footer tagline and copyright use the muted text token, not iron or 28% lin
   assert.match(footer, /__tagline\s*{[^}]*var\(--color-ink-muted-text\)/);
   assert.match(footer, /__copy\s*{[^}]*var\(--color-ink-muted-text\)/);
 });
+
+test('the line above the home statement uses the muted text that reads on ink', () => {
+  const philosophy = read('../src/app/components/philosophy/philosophy.component.scss');
+  assert.match(philosophy, /__contrast\s*{[^}]*var\(--color-ink-muted-text\)/);
+});
