@@ -40,6 +40,8 @@
 
   &__link {
     color: var(--color-brass-text);
+    // The address is one long word; loose text spacing on a narrow screen has to be able to break it.
+    overflow-wrap: anywhere;
     text-decoration: underline;
     text-underline-offset: 3px;
     transition: color var(--transition-fast);

@@ -69,6 +69,9 @@
     color: var(--color-linen);
     flex-shrink: 0;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch);
 
     &::after {
       display: none;
@@ -117,9 +120,11 @@
       }
     }
 
-    &:focus-visible {
-      outline: 2px solid var(--color-brass);
-      outline-offset: 2px;
+    // A 44px tap without changing what is drawn.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -6px 0;
     }
 
     &--active {
@@ -141,10 +146,12 @@
     flex-direction: column;
     justify-content: center;
     gap: 5px;
-    width: 32px;
-    height: 32px;
+    width: var(--size-touch);
+    height: var(--size-touch);
     margin-inline-start: auto;
-    padding: var(--space-1);
+    // The bars stay 24px wide and where they were; only the area around them grows.
+    padding: 0 calc((var(--size-touch) - var(--space-5)) / 2);
+    margin-inline-end: calc(var(--space-1) - (var(--size-touch) - var(--space-5)) / 2);
 
     @media (min-width: 600px) {
       display: none;
@@ -169,6 +176,7 @@
     padding: var(--space-4) var(--space-5) var(--space-6);
     background-color: var(--color-parchment);
     border-top: 1px solid rgba(var(--rgb-walnut), 0.1);
+    --focus-ring: var(--color-brass-text);
 
     @media (min-width: 600px) {
       display: none;

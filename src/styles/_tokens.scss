@@ -50,6 +50,9 @@
   --space-section-features: 160px;
   --space-section-philosophy: 180px;
 
+  // The smallest tap a control takes
+  --size-touch: 44px;
+
   // Shadows
   --shadow-card: 0 2px 8px rgba(28, 24, 18, 0.08), 0 1px 3px rgba(28, 24, 18, 0.06);
   --shadow-card-hover: 0 8px 24px rgba(28, 24, 18, 0.12), 0 2px 8px rgba(28, 24, 18, 0.08);

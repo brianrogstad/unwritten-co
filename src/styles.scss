@@ -7,6 +7,28 @@
   html {
     scroll-behavior: auto;
   }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+// Focus ring: the text-safe brass on pale surfaces, brass-light on the dark ones (both 3:1 or more).
+:root {
+  --focus-ring: var(--color-brass-text);
+}
+
+footer,
+.navbar:not(.navbar--light-bg) {
+  --focus-ring: var(--color-brass-light);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 // Paper grain texture via SVG data URI noise overlay

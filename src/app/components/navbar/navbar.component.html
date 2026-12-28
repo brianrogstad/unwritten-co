@@ -1,47 +1,50 @@
-<nav
-  class="navbar"
-  [class.navbar--scrolled]="isScrolled()"
-  [class.navbar--light-bg]="lightBg"
-  role="navigation"
-  aria-label="Main navigation"
->
-  <div class="navbar__inner">
-    <a routerLink="/" class="navbar__logo" data-testid="navbar-logo">Unwritten</a>
+<header>
+  <nav
+    class="navbar"
+    [class.navbar--scrolled]="isScrolled()"
+    [class.navbar--light-bg]="lightBg"
+    role="navigation"
+    aria-label="Main navigation"
+  >
+    <div class="navbar__inner">
+      <a routerLink="/" class="navbar__logo" data-testid="navbar-logo">Unwritten</a>
 
-    <ul class="navbar__links" role="list">
-      <li>
+      <ul class="navbar__links" role="list">
+        <li>
+          <a
+            routerLink="/about"
+            class="navbar__link"
+            routerLinkActive="navbar__link--active"
+            data-testid="nav-about"
+          >
+            About
+          </a>
+        </li>
+      </ul>
+
+      <button
+        #burger
+        class="navbar__burger"
+        (click)="toggleMobile()"
+        [attr.aria-expanded]="mobileOpen()"
+        aria-controls="mobile-nav"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar__burger-bar" aria-hidden="true"></span>
+        <span class="navbar__burger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    @if (mobileOpen()) {
+      <div class="navbar__mobile" id="mobile-nav">
         <a
           routerLink="/about"
-          class="navbar__link"
-          routerLinkActive="navbar__link--active"
-          data-testid="nav-about"
+          class="navbar__mobile-link"
+          routerLinkActive="navbar__mobile-link--active"
+          (click)="closeMobile()"
+          >About</a
         >
-          About
-        </a>
-      </li>
-    </ul>
-
-    <button
-      class="navbar__burger"
-      (click)="toggleMobile()"
-      [attr.aria-expanded]="mobileOpen()"
-      aria-controls="mobile-nav"
-      aria-label="Toggle navigation"
-    >
-      <span class="navbar__burger-bar" aria-hidden="true"></span>
-      <span class="navbar__burger-bar" aria-hidden="true"></span>
-    </button>
-  </div>
-
-  @if (mobileOpen()) {
-    <div class="navbar__mobile" id="mobile-nav" role="menu">
-      <a
-        routerLink="/about"
-        class="navbar__mobile-link"
-        routerLinkActive="navbar__mobile-link--active"
-        (click)="closeMobile()"
-        >About</a
-      >
-    </div>
-  }
-</nav>
+      </div>
+    }
+  </nav>
+</header>

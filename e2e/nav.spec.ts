@@ -10,7 +10,7 @@ async function followNavbarAbout(page: Page): Promise<void> {
   const toggle = nav.getByRole('button', { name: 'Toggle navigation' });
   if (await toggle.isVisible()) {
     await toggle.click();
-    await nav.getByRole('menu').getByText('About', { exact: true }).click();
+    await nav.locator('#mobile-nav').getByRole('link', { name: 'About', exact: true }).click();
   } else {
     await nav.getByRole('link', { name: 'About', exact: true }).click();
   }

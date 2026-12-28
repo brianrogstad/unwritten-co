@@ -7,6 +7,8 @@ import {
   OnDestroy,
   inject,
   PLATFORM_ID,
+  ElementRef,
+  viewChild,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -18,6 +20,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(keydown.escape)': 'dismissMobile()' },
 })
 export class NavbarComponent implements OnInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
@@ -27,6 +30,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   readonly isScrolled = signal(false);
   readonly mobileOpen = signal(false);
+  private readonly burger = viewChild.required<ElementRef<HTMLButtonElement>>('burger');
 
   private scrollHandler = (): void => {
     this.isScrolled.set(window.scrollY > 48);
@@ -50,5 +54,14 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   closeMobile(): void {
     this.mobileOpen.set(false);
+  }
+
+  /** Escape closes the open menu and puts focus back on the button that opened it. */
+  dismissMobile(): void {
+    if (!this.mobileOpen()) {
+      return;
+    }
+    this.closeMobile();
+    this.burger().nativeElement.focus();
   }
 }
