@@ -157,7 +157,9 @@
     height: 1.5px;
     background-color: var(--color-linen);
     border-radius: 1px;
-    transition: transform var(--transition-fast), opacity var(--transition-fast);
+    transition:
+      transform var(--transition-fast),
+      opacity var(--transition-fast);
   }
 
   // ---- Mobile drawer ----

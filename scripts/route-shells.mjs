@@ -31,7 +31,8 @@ export const HEADS = {
 
 export function pageShell(html, route, head) {
   const put = (page, pattern, value) => {
-    if (!pattern.test(page)) throw new Error(`index.html has no ${pattern} to rewrite for /${route}`);
+    if (!pattern.test(page))
+      throw new Error(`index.html has no ${pattern} to rewrite for /${route}`);
     return page.replace(pattern, (_, open, close) => `${open}${value}${close}`);
   };
   const address = `${ORIGIN}/${route}`;
@@ -41,7 +42,11 @@ export function pageShell(html, route, head) {
   for (const tag of ['property="og:title"', 'name="twitter:title"']) {
     page = put(page, new RegExp(`(<meta ${tag} content=")[^"]*(")`), head.title);
   }
-  for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+  for (const tag of [
+    'name="description"',
+    'property="og:description"',
+    'name="twitter:description"',
+  ]) {
     page = put(page, new RegExp(`(<meta ${tag} content=")[^"]*(")`), head.description);
   }
   return page;
@@ -52,7 +57,10 @@ export function writeRouteShells(distDir, routesSource) {
   const written = [];
   for (const route of clientRoutes(routesSource)) {
     if (!HEADS[route]) throw new Error(`/${route} has no title and description of its own`);
-    writeFileSync(join(distDir, `${route}.html`), pageShell(readFileSync(index, 'utf8'), route, HEADS[route]));
+    writeFileSync(
+      join(distDir, `${route}.html`),
+      pageShell(readFileSync(index, 'utf8'), route, HEADS[route]),
+    );
     written.push(`${route}.html`);
   }
   copyFileSync(index, join(distDir, '404.html'));

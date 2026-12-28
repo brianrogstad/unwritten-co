@@ -1,19 +1,27 @@
 // Breakpoints
 @mixin tablet {
-  @media (min-width: 768px) { @content; }
+  @media (min-width: 768px) {
+    @content;
+  }
 }
 
 @mixin desktop {
-  @media (min-width: 1024px) { @content; }
+  @media (min-width: 1024px) {
+    @content;
+  }
 }
 
 @mixin wide {
-  @media (min-width: 1280px) { @content; }
+  @media (min-width: 1280px) {
+    @content;
+  }
 }
 
 // Reduced motion
 @mixin motion-safe {
-  @media (prefers-reduced-motion: no-preference) { @content; }
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
 }
 
 // Brass button base

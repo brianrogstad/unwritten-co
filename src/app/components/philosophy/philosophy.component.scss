@@ -96,6 +96,12 @@
 }
 
 @keyframes rule-draw {
-  from { width: 0; opacity: 0; }
-  to   { width: 48px; opacity: 0.6; }
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 48px;
+    opacity: 0.6;
+  }
 }

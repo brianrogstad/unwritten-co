@@ -1,0 +1,4 @@
+# Agent instructions are edited by hand, not by a formatter.
+CLAUDE.md
+# scripts/route-shells.mjs and scripts/seo-static.test.mjs read its tags one line each.
+src/index.html

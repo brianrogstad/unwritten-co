@@ -24,11 +24,18 @@ test('/about is served under its own title, description and address', () => {
   const about = built()('about.html');
   assert.match(about, /<title>About \| Unwritten Co\.<\/title>/);
   assert.match(about, /<link rel="canonical" href="https:\/\/theunwrittencompany\.com\/about">/);
-  assert.match(about, /<meta property="og:url" content="https:\/\/theunwrittencompany\.com\/about">/);
+  assert.match(
+    about,
+    /<meta property="og:url" content="https:\/\/theunwrittencompany\.com\/about">/,
+  );
   for (const tag of ['property="og:title"', 'name="twitter:title"']) {
     assert.match(about, new RegExp(`<meta ${tag} content="About \\| Unwritten Co\\.">`));
   }
-  for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+  for (const tag of [
+    'name="description"',
+    'property="og:description"',
+    'name="twitter:description"',
+  ]) {
     assert.match(about, new RegExp(`<meta ${tag} content="An independent product studio\\.`));
   }
 });
@@ -36,7 +43,10 @@ test('/about is served under its own title, description and address', () => {
 test('/privacy is served under its own title and address', () => {
   const privacy = built()('privacy.html');
   assert.match(privacy, /<title>Privacy \| Unwritten Co\.<\/title>/);
-  assert.match(privacy, /<link rel="canonical" href="https:\/\/theunwrittencompany\.com\/privacy">/);
+  assert.match(
+    privacy,
+    /<link rel="canonical" href="https:\/\/theunwrittencompany\.com\/privacy">/,
+  );
 });
 
 test('an address that is no page is answered with the site itself', () => {

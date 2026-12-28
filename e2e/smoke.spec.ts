@@ -32,10 +32,7 @@ for (const [size, viewport] of [
     await page.goto('/');
     await expectAddress(page, '/');
 
-    await page
-      .getByRole('contentinfo')
-      .getByRole('link', { name: 'About', exact: true })
-      .click();
+    await page.getByRole('contentinfo').getByRole('link', { name: 'About', exact: true }).click();
     await expect(about).toBeVisible();
     await expect(page).toHaveTitle('About | Unwritten Co.');
     await expectAddress(page, '/about');

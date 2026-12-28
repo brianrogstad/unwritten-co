@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
 test('the written browser matrix and the Playwright projects are the same list', () => {
-  const written = [...read('../e2e/README.md').matchAll(/^\| `([\w-]+)` \| ([^|]+?) \|/gm)].map(
+  const written = [...read('../e2e/README.md').matchAll(/^\| `([\w-]+)` +\| ([^|]+?) +\|/gm)].map(
     ([, name, device]) => `${name}: ${device}`,
   );
   const run = [

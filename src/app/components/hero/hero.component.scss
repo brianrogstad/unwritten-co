@@ -80,7 +80,7 @@
     font-size: clamp(3.5rem, 8vw, 7rem);
     font-weight: 700;
     color: var(--color-linen);
-    line-height: 1.0;
+    line-height: 1;
     margin-bottom: var(--space-5);
 
     // More dramatic entrance than the global .reveal default
@@ -108,11 +108,19 @@
 }
 
 @keyframes ken-burns {
-  from { transform: scale(1.05); }
-  to   { transform: scale(1.0); }
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 
 @keyframes hero-parallax {
-  from { transform: translateY(0); }
-  to   { transform: translateY(40%); }
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(40%);
+  }
 }

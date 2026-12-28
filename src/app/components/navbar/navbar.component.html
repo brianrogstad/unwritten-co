@@ -1,10 +1,21 @@
-<nav class="navbar" [class.navbar--scrolled]="isScrolled()" [class.navbar--light-bg]="lightBg" role="navigation" aria-label="Main navigation">
+<nav
+  class="navbar"
+  [class.navbar--scrolled]="isScrolled()"
+  [class.navbar--light-bg]="lightBg"
+  role="navigation"
+  aria-label="Main navigation"
+>
   <div class="navbar__inner">
     <a routerLink="/" class="navbar__logo" data-testid="navbar-logo">Unwritten</a>
 
     <ul class="navbar__links" role="list">
       <li>
-        <a routerLink="/about" class="navbar__link" routerLinkActive="navbar__link--active" data-testid="nav-about">
+        <a
+          routerLink="/about"
+          class="navbar__link"
+          routerLinkActive="navbar__link--active"
+          data-testid="nav-about"
+        >
           About
         </a>
       </li>
@@ -24,7 +35,13 @@
 
   @if (mobileOpen()) {
     <div class="navbar__mobile" id="mobile-nav" role="menu">
-      <a routerLink="/about" class="navbar__mobile-link" routerLinkActive="navbar__mobile-link--active" (click)="closeMobile()">About</a>
+      <a
+        routerLink="/about"
+        class="navbar__mobile-link"
+        routerLinkActive="navbar__mobile-link--active"
+        (click)="closeMobile()"
+        >About</a
+      >
     </div>
   }
 </nav>

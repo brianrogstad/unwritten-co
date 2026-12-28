@@ -10,6 +10,6 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideRouteFocus(),
-    provideRouteAddress()
-  ]
+    provideRouteAddress(),
+  ],
 };

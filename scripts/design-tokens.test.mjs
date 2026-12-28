@@ -39,8 +39,10 @@ test('no file under src but the token file writes a hex color', () => {
   const all = globSync('src/**/*.{ts,html,scss}', { cwd: root });
   const hits = all
     .filter((file) => file !== 'src/styles/_tokens.scss')
-    .filter((file) => /(?<!&)#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b/i.test(
-      readFileSync(new URL(file, root), 'utf8'),
-    ));
+    .filter((file) =>
+      /(?<!&)#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b/i.test(
+        readFileSync(new URL(file, root), 'utf8'),
+      ),
+    );
   assert.deepEqual(hits, []);
 });

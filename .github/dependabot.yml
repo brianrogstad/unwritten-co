@@ -1,25 +1,25 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "06:00"
-      timezone: "America/Chicago"
+      interval: 'weekly'
+      day: 'monday'
+      time: '06:00'
+      timezone: 'America/Chicago'
     open-pull-requests-limit: 10
     labels:
-      - "dependencies"
+      - 'dependencies'
     ignore:
       # Angular's compiler-cli/build peer-require `typescript >=6.0 <6.1` (22.x).
       # TypeScript moves only with `ng update`, never a standalone Dependabot bump.
       # PR #71 (6.0.3 -> 7.0.2) broke `npm ci` on master; #93 re-opened it.
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
     groups:
       # Sibling @angular/* bumps each rewrite package-lock.json; merged one by one,
       # the second always conflicts (#46, #58-64, #101). One grouped PR has no race.
       angular:
         patterns:
-          - "@angular/*"
-          - "@angular-devkit/*"
+          - '@angular/*'
+          - '@angular-devkit/*'

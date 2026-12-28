@@ -111,7 +111,12 @@ describe('NavbarComponent state', () => {
     const navbar = create();
     navbar.ngOnInit();
     try {
-      for (const [scrollY, expected] of [[49, true], [48, false], [100, true], [0, false]] as const) {
+      for (const [scrollY, expected] of [
+        [49, true],
+        [48, false],
+        [100, true],
+        [0, false],
+      ] as const) {
         vi.stubGlobal('scrollY', scrollY);
         window.dispatchEvent(new Event('scroll'));
         expect(navbar.isScrolled()).toBe(expected);

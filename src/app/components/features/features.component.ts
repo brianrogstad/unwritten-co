@@ -32,7 +32,7 @@ export class FeaturesComponent implements OnInit, OnDestroy {
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.25 },
     );
 
     const reveals = this.el.nativeElement.querySelectorAll('.reveal');

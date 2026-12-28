@@ -13,7 +13,8 @@ function pathOf(url: string): string {
 
 /** Moves focus to the destination page's H1 (else main) once a completed route change has rendered. */
 export function focusRouteTarget(doc: Document): void {
-  const target = doc.querySelector<HTMLElement>('main h1') ?? doc.querySelector<HTMLElement>('main');
+  const target =
+    doc.querySelector<HTMLElement>('main h1') ?? doc.querySelector<HTMLElement>('main');
   if (!target) {
     return;
   }

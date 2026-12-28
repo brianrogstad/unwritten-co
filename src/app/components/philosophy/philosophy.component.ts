@@ -32,7 +32,7 @@ export class PhilosophyComponent implements OnInit, OnDestroy {
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
 
     const reveals = this.el.nativeElement.querySelectorAll('.reveal');

@@ -29,7 +29,9 @@ describe('FeaturesComponent', () => {
   });
 
   it('renders the three service cards: Design & build, Review, Operations', () => {
-    const names = Array.from(section.querySelectorAll('article h3')).map((h) => h.textContent?.trim());
+    const names = Array.from(section.querySelectorAll('article h3')).map((h) =>
+      h.textContent?.trim(),
+    );
     expect(names).toEqual(['Design & build', 'Review', 'Operations']);
   });
 

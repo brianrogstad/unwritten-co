@@ -1,18 +1,18 @@
 :root {
   // Color palette
-  --color-parchment: #F5F0E6;
-  --color-vellum: #EDE7D9;
-  --color-walnut: #3B2A1A;
-  --color-ink: #1C1812;
-  --color-brass: #B8860B;
-  --color-brass-light: #D4A017;
+  --color-parchment: #f5f0e6;
+  --color-vellum: #ede7d9;
+  --color-walnut: #3b2a1a;
+  --color-ink: #1c1812;
+  --color-brass: #b8860b;
+  --color-brass-light: #d4a017;
   // Text-safe brass for copy on parchment/vellum/linen (>= 4.5:1). Decorative brass stays --color-brass.
-  --color-brass-text: #80600A;
+  --color-brass-text: #80600a;
   // Muted copy on ink (>= 4.5:1); the old iron and 28% linen values measured 2.34 and 2.42.
   --color-ink-muted-text: rgba(250, 247, 240, 0.5);
-  --color-iron: #5C5347;
-  --color-linen: #FAF7F0;
-  --color-verdigris: #2E6B5A;
+  --color-iron: #5c5347;
+  --color-linen: #faf7f0;
+  --color-verdigris: #2e6b5a;
 
   // The same colors as channels, for the translucent ones: rgba(var(--rgb-ink), 0.5).
   --rgb-ink: 28, 24, 18;
@@ -53,7 +53,7 @@
   // Shadows
   --shadow-card: 0 2px 8px rgba(28, 24, 18, 0.08), 0 1px 3px rgba(28, 24, 18, 0.06);
   --shadow-card-hover: 0 8px 24px rgba(28, 24, 18, 0.12), 0 2px 8px rgba(28, 24, 18, 0.08);
-  --shadow-navbar: 0 1px 0 rgba(184, 134, 11, 0.0), 0 4px 24px rgba(28, 24, 18, 0.24);
+  --shadow-navbar: 0 1px 0 rgba(184, 134, 11, 0), 0 4px 24px rgba(28, 24, 18, 0.24);
 
   // Transitions
   --transition-fast: 150ms ease;
