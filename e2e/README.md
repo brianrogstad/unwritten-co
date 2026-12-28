@@ -18,10 +18,10 @@ A new machine needs the browsers once: `npx playwright install chromium firefox 
 
 | Project | Playwright device | Viewport | Runs | Automated or manual |
 |---|---|---|---|---|
-| `chromium` | Desktop Chrome | 1280×720 | nav, a11y, smoke (also at 390×844) | Automated |
-| `firefox` | Desktop Firefox | 1280×720 | nav, a11y | Automated |
-| `webkit` | Desktop Safari | 1280×720 | nav, a11y | Automated |
-| `mobile-safari` | iPhone 14 | 390×664 | nav, a11y | Automated |
+| `chromium` | Desktop Chrome | 1280×720 | nav, a11y, design, smoke (also at 390×844) | Automated |
+| `firefox` | Desktop Firefox | 1280×720 | nav, a11y, design | Automated |
+| `webkit` | Desktop Safari | 1280×720 | nav, a11y, design | Automated |
+| `mobile-safari` | iPhone 14 | 390×664 | nav, a11y, design | Automated |
 
 Not automated: a real Safari, a real phone, and Android. The WebKit and iPhone projects are
 emulations. Checking on real hardware is manual and not part of the gate.
@@ -44,6 +44,7 @@ Each check has one home. QA runs browsers; it does not restate another spec's ch
 | Spec | Owns | QA's part |
 |---|---|---|
 | qa | Browser journeys, the matrix, the automated axe scan, the gate | |
+| design | Token use, motion, breakpoints and the hero's fallback (`design.spec.ts`, `scripts/design-tokens.test.mjs`) | Runs them inside the gate |
 | unit-tests | Component logic and coverage | Runs them inside the gate |
 | test-infrastructure | The unit runner, the pre-commit hook, the single-browser smoke | Extends its Playwright config; runs the smoke |
 | accessibility | Fixing what a scan finds, and the manual keyboard and screen-reader pass | Fails the gate on serious or critical |

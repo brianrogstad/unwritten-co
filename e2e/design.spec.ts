@@ -32,3 +32,33 @@ test('every page fits each breakpoint, under the paper grain, inside 1400px', as
     }
   }
 });
+
+test('motion runs as designed: sections reveal, the navbar turns to glass, links underline', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const bar = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(bar).not.toHaveClass(/navbar--scrolled/);
+
+  for (const section of await page.locator('main section').all()) {
+    for (const item of await section.locator('.reveal').all()) {
+      await item.scrollIntoViewIfNeeded();
+      await expect(item).toHaveClass(/is-visible/);
+    }
+  }
+  await expect(bar).toHaveClass(/navbar--scrolled/);
+
+  // The navbar and footer are the surfaces every page shares.
+  for (const path of PAGES) {
+    await page.goto(path);
+    const link = page.getByRole('contentinfo').getByRole('link', { name: 'About', exact: true });
+    const underline = () => link.evaluate((a) => parseFloat(getComputedStyle(a, '::after').width));
+    await link.scrollIntoViewIfNeeded();
+    expect(await underline(), path).toBe(0);
+    await link.hover();
+    await expect.poll(underline, path).toBeGreaterThan(0);
+    await page.mouse.move(0, 0);
+  }
+});
