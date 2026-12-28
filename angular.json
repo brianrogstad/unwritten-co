@@ -2,7 +2,10 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "schematicCollections": [
+      "angular-eslint"
+    ]
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -77,7 +80,10 @@
           "options": {
             "buildTarget": "unwritten-co:build:development",
             "runner": "vitest",
-            "coverageReporters": ["text-summary", "lcov"],
+            "coverageReporters": [
+              "text-summary",
+              "lcov"
+            ],
             "coverageExclude": [
               "src/main.ts",
               "src/**/*.d.ts",
@@ -92,6 +98,15 @@
               "functions": 85,
               "lines": 85
             }
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
           }
         }
       }
