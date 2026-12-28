@@ -37,6 +37,10 @@ describe('app routes', () => {
   }
 
   function expectHomeSections(el: HTMLElement): void {
+    const navbar = el.querySelector('nav[aria-label="Main navigation"]');
+    expect(navbar).not.toBeNull();
+    expect(navbar?.querySelector('[data-testid="nav-about"]')?.getAttribute('href')).toBe('/about');
+
     const hero = el.querySelector('section[aria-label="Hero"]');
     expect(hero).not.toBeNull();
     expect(el.querySelector('[data-testid="hero-headline"]')?.textContent?.trim()).toBeTruthy();
