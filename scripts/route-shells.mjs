@@ -15,19 +15,11 @@ export function clientRoutes(routesSource) {
 
 const ORIGIN = 'https://theunwrittencompany.com';
 
-// What a search result or a pasted link says about each page. The words are the page's own.
-export const HEADS = {
-  about: {
-    title: 'About | Unwritten Co.',
-    description:
-      'An independent product studio. We design, build, and run our own digital products, and we keep them running long after they ship.',
-  },
-  privacy: {
-    title: 'Privacy | Unwritten Co.',
-    description:
-      'What this site collects with Google Analytics, which other companies your browser contacts, and how to opt out.',
-  },
-};
+// What a search result or a pasted link says about each page. The words are the page's own, and the
+// app reads the same file when a visitor moves between pages.
+export const HEADS = JSON.parse(
+  readFileSync(new URL('../src/app/route-heads.json', import.meta.url), 'utf8'),
+);
 
 export function pageShell(html, route, head) {
   const put = (page, pattern, value) => {

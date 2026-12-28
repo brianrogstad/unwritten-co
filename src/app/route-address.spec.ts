@@ -43,6 +43,22 @@ describe('route address', () => {
     expect(ogUrls()).toEqual([address]);
   }
 
+  const content = (selector: string) =>
+    Array.from(document.head.querySelectorAll(selector), (el) => el.getAttribute('content'));
+
+  function expectHead(title: string, description: RegExp): void {
+    for (const tag of ['property="og:title"', 'name="twitter:title"']) {
+      expect(content(`meta[${tag}]`), tag).toEqual([title]);
+    }
+    for (const tag of [
+      'name="description"',
+      'property="og:description"',
+      'name="twitter:description"',
+    ]) {
+      expect(content(`meta[${tag}]`), tag).toEqual([expect.stringMatching(description)]);
+    }
+  }
+
   beforeAll(() => {
     if (!('IntersectionObserver' in globalThis)) {
       (globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver =
@@ -113,5 +129,27 @@ describe('route address', () => {
     seeded = Array.from(
       document.head.querySelectorAll('link[rel="canonical"], meta[property="og:url"]'),
     );
+  });
+
+  it('gives each route its own title and description, and gives home its own back', async () => {
+    const home = /^Unwritten Co\. is a small studio/;
+    router.initialNavigation();
+    await settle();
+    expectHead('Unwritten Co. | Digital products, assisted by AI.', home);
+
+    await router.navigateByUrl('/about');
+    await settle();
+    expectHead('About | Unwritten Co.', /^An independent product studio\./);
+
+    await router.navigateByUrl('/privacy');
+    await settle();
+    expectHead('Privacy | Unwritten Co.', /^What this site collects/);
+
+    await router.navigateByUrl('/');
+    await settle();
+    expectHead('Unwritten Co. | Digital products, assisted by AI.', home);
+    document.head
+      .querySelectorAll('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]')
+      .forEach((el) => el.remove());
   });
 });

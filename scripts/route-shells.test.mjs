@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { clientRoutes, writeRouteShells } from './route-shells.mjs';
+import { clientRoutes, pageShell, writeRouteShells, HEADS } from './route-shells.mjs';
 
 const routes = readFileSync(new URL('../src/app/app.routes.ts', import.meta.url), 'utf8');
 
@@ -47,6 +47,14 @@ test('/privacy is served under its own title and address', () => {
     privacy,
     /<link rel="canonical" href="https:\/\/theunwrittencompany\.com\/privacy">/,
   );
+});
+
+test('the home head the app restores is the one index.html ships', () => {
+  assert.equal(
+    pageShell(index, '', HEADS['']),
+    index.replace(/<title>[^<]*<\/title>/, `<title>${HEADS[''].title}</title>`),
+  );
+  assert.ok(index.includes(`<title>${HEADS[''].title}</title>`));
 });
 
 test('an address that is no page is answered with the site itself', () => {
