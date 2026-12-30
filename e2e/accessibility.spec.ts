@@ -125,6 +125,69 @@ test('on a phone the navbar and footer controls take a 44px tap', async ({ page 
   expect(about.height).toBeGreaterThanOrEqual(44);
 });
 
+// axe can't judge words over a photograph, so read the pixels behind them.
+for (const [width, height] of [
+  [375, 780],
+  [1280, 800],
+  [1440, 900],
+]) {
+  test(`the name over the home photo reads at 4.5:1 at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page, '/');
+    const loaded = await page
+      .waitForFunction(() => {
+        const photo = document.querySelector<HTMLImageElement>('.hero__image');
+        return !!photo && photo.complete && photo.naturalWidth > 0;
+      })
+      .then(() => true)
+      .catch(() => false);
+    test.skip(!loaded, 'the photo host did not answer');
+    await page.evaluate(() => document.fonts.ready);
+    const eyebrow = page.getByTestId('hero-eyebrow');
+    const clip = await eyebrow.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const { x, y, width, height } = range.getBoundingClientRect();
+      return { x, y, width, height };
+    });
+    const colour = await eyebrow.evaluate((el) => getComputedStyle(el).color);
+    await eyebrow.evaluate((el) => (el.style.visibility = 'hidden'));
+    const behind = (await page.screenshot({ clip })).toString('base64');
+    const lowest = await page.evaluate(
+      async ([png, text]) => {
+        const picture = new Image();
+        picture.src = `data:image/png;base64,${png}`;
+        await picture.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = picture.width;
+        canvas.height = picture.height;
+        const context = canvas.getContext('2d')!;
+        context.drawImage(picture, 0, 0);
+        const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+        const [r, g, b, alpha = 1] = text.match(/[\d.]+/g)!.map(Number);
+        const luminance = (rgb: number[]) => {
+          const [x, y, z] = rgb.map((n) => {
+            const v = n / 255;
+            return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * x + 0.7152 * y + 0.0722 * z;
+        };
+        let worst = 21;
+        for (let i = 0; i < data.length; i += 4) {
+          const ground = [data[i], data[i + 1], data[i + 2]];
+          const letters = ground.map((v, c) => alpha * [r, g, b][c] + (1 - alpha) * v);
+          const [a, z] = [luminance(letters), luminance(ground)];
+          worst = Math.min(worst, (Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05));
+        }
+        return worst;
+      },
+      [behind, colour],
+    );
+    expect(lowest).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
 test('reduced motion stops every transition and the underline sweep', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
