@@ -47,6 +47,13 @@ describe('ClientErrorHandler', () => {
     ]);
   });
 
+  it('calls a name that is not an error type Unknown, since code can put anything there', () => {
+    const error = new Error('x');
+    error.name = 'private@example.com';
+    handler().handleError(error);
+    expect((sent[0]![2] as { description: string }).description).toBe('Unknown');
+  });
+
   it('does nothing extra when analytics is blocked, and never throws', () => {
     win.gtag = undefined;
     const h = handler();
