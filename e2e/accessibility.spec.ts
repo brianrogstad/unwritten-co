@@ -125,13 +125,32 @@ test('on a phone the navbar and footer controls take a 44px tap', async ({ page 
   expect(about.height).toBeGreaterThanOrEqual(44);
 });
 
+test('reduced motion stops every transition and the underline sweep', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, '/');
+  const moving = await page.evaluate(() =>
+    [...document.querySelectorAll('body *')].flatMap((el) =>
+      ['', '::before', '::after']
+        .map((pseudo) => getComputedStyle(el, pseudo || null))
+        .filter((style) => style.transitionDuration.split(',').some((d) => parseFloat(d) > 0))
+        .map(() => el.className.toString() || el.tagName),
+    ),
+  );
+  expect(moving).toEqual([]);
+});
+
 // axe can't judge words over a photograph, so read the pixels behind them.
 for (const [width, height] of [
+  [320, 568],
   [375, 780],
+  [667, 375],
+  [844, 390],
+  [1280, 600],
   [1280, 800],
+  [1366, 768],
   [1440, 900],
 ]) {
-  test(`the name over the home photo reads at 4.5:1 at ${width}px`, async ({ page }) => {
+  test(`the name over the home photo reads at 4.5:1 at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await open(page, '/');
@@ -152,7 +171,8 @@ for (const [width, height] of [
       return { x, y, width, height };
     });
     const colour = await eyebrow.evaluate((el) => getComputedStyle(el).color);
-    await eyebrow.evaluate((el) => (el.style.visibility = 'hidden'));
+    // The letters go and the shade behind them stays.
+    await eyebrow.evaluate((el) => (el.style.color = 'transparent'));
     const behind = (await page.screenshot({ clip })).toString('base64');
     const lowest = await page.evaluate(
       async ([png, text]) => {
@@ -187,17 +207,3 @@ for (const [width, height] of [
     expect(lowest).toBeGreaterThanOrEqual(4.5);
   });
 }
-
-test('reduced motion stops every transition and the underline sweep', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await open(page, '/');
-  const moving = await page.evaluate(() =>
-    [...document.querySelectorAll('body *')].flatMap((el) =>
-      ['', '::before', '::after']
-        .map((pseudo) => getComputedStyle(el, pseudo || null))
-        .filter((style) => style.transitionDuration.split(',').some((d) => parseFloat(d) > 0))
-        .map(() => el.className.toString() || el.tagName),
-    ),
-  );
-  expect(moving).toEqual([]);
-});

@@ -40,8 +40,8 @@
     background: linear-gradient(
       to top,
       var(--color-ink) 0%,
-      rgba(var(--rgb-ink), 0.94) 30%,
-      rgba(var(--rgb-ink), 0.8) 60%,
+      rgba(var(--rgb-ink), 0.88) 30%,
+      rgba(var(--rgb-ink), 0.52) 60%,
       rgba(var(--rgb-ink), 0.2) 100%
     );
   }
@@ -72,6 +72,19 @@
     text-transform: uppercase;
     color: rgba(var(--rgb-linen), 0.6);
     margin-bottom: var(--space-2);
+    position: relative;
+    width: fit-content;
+
+    // A soft shade behind the name alone, so the photo keeps its light everywhere
+    // else. 0.66 is what a short, wide screen (a phone on its side) needs for 4.5:1.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -2rem -2.5rem;
+      z-index: -1;
+      background-color: rgba(var(--rgb-ink), 0.66);
+      filter: blur(1rem);
+    }
   }
 
   &__headline {
