@@ -19,4 +19,9 @@ describe('PrivacyComponent', () => {
     expect(el.querySelector('a[href="mailto:support@theunwrittencompany.com"]')).not.toBeNull();
     expect(el.querySelectorAll('h1').length).toBe(1);
   });
+
+  it('says an error sends its type', () => {
+    const text = (page().textContent ?? '').replace(/\s+/g, ' ');
+    expect(text).toContain('If something on the site breaks, the type of error is sent too');
+  });
 });
