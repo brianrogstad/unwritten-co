@@ -125,6 +125,26 @@ test('on a phone the navbar and footer controls take a 44px tap', async ({ page 
   expect(about.height).toBeGreaterThanOrEqual(44);
 });
 
+test('footer links stacked beside the brand take a 44px tap that stays their own', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, '/');
+  let previousBottom = 0;
+  for (const link of await page.getByRole('contentinfo').getByRole('link').all()) {
+    const { height } = await hitArea(link);
+    expect(height, await link.innerText()).toBeGreaterThanOrEqual(44);
+    const top = await link.evaluate(
+      (el) =>
+        el.getBoundingClientRect().top +
+        window.scrollY +
+        parseFloat(getComputedStyle(el, '::before').top),
+    );
+    expect(top, await link.innerText()).toBeGreaterThanOrEqual(previousBottom - 0.5);
+    previousBottom = top + height;
+  }
+});
+
 test('reduced motion stops every transition and the underline sweep', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
