@@ -138,3 +138,20 @@ test('reduced motion stops every transition and the underline sweep', async ({ p
   );
   expect(moving).toEqual([]);
 });
+
+test('a footer link opens the new page at its top, and Back returns to the footer', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.locator('footer a[href="/about"]').scrollIntoViewIfNeeded();
+  const left = await page.evaluate(() => window.scrollY);
+  expect(left).toBeGreaterThan(0);
+
+  await page.locator('footer a[href="/about"]').click();
+  await expect(page.locator('main h1')).toBeFocused();
+  await expect(page.locator('main h1')).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(left / 2);
+});
